@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+    <h1>Register</h1>
+
+    <form id="registerForm">
+        <label>Username:</label>
+        <input type="text" id="username" required>
+
+        <label>Password:</label>
+        <input type="password" id="password" required>
+
+        <label>Email:</label>
+        <input type="email" id="email" required>
+
+        <label>First Name:</label>
+        <input type="text" id="firstName" required>
+
+        <label>Last Name:</label>
+        <input type="text" id="lastName" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p><a href="/">Log In</a></p>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const user = {
+                username: document.getElementById("username").value,
+                password: document.getElementById("password").value,
+                email: document.getElementById("email").value,
+                firstName: document.getElementById("firstName").value,
+                lastName: document.getElementById("lastName").value
+            };
+
+            const response = await fetch("/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(user)
+            });
+
+            if (response.ok) {
+                window.location.href = "/orders";
+            } else {
+                alert("Registration failed");
+            }
+        });
+    </script>
+</body>
+</html>
